@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vokabeln</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vokabeln">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10151d" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="tab-translate">
+    <div class="bar">
+      <div class="seg" id="pair" role="group" aria-label="Sprache">
+        <button data-lang="es">Spanisch</button><button data-lang="en">Englisch</button>
+      </div>
+      <button id="swap" class="swap" aria-label="Richtung tauschen"><span id="dirFrom"></span><b aria-hidden="true">⇄</b><span id="dirTo"></span></button>
+    </div>
+    <div class="field">
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+    </div>
+    <div id="results" aria-live="polite"></div>
+  </section>
+
+  <section id="tab-verbs" hidden>
+    <div class="bar">
+      <div class="seg" id="verbLang" role="group" aria-label="Sprache der Verben">
+        <button data-lang="es">Spanisch</button><button data-lang="en">Englisch</button>
+      </div>
+    </div>
+    <div class="field"><input id="vq" type="search" placeholder="Verb suchen, auch auf Deutsch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+    <div id="verbView"></div>
+  </section>
+
+  <section id="tab-practice" hidden>
+    <div class="bar"><div class="seg" id="pMode" role="group" aria-label="Art der Übung">
+      <button data-mode="words">Vokabeln</button><button data-mode="verbs">Konjugation</button>
+    </div>
+    <div class="seg" id="pLang" role="group" aria-label="Sprache der Übung">
+      <button data-lang="es">Spanisch</button><button data-lang="en">Englisch</button>
+    </div></div>
+    <div id="practice"></div>
+  </section>
+
+  <section id="tab-more" hidden>
+    <h2>Zeitformen, die du schon kannst</h2>
+    <p class="note">Übersetzer, Verbtabellen und Übungen zeigen nur diese Formen. Hak eine neue an, sobald ihr sie im Unterricht hattet.</p>
+    <div id="tenseSettings"></div>
+    <h2>Eigene Wörter</h2>
+    <p class="note">Trag die Vokabeln aus deinem Buch ein. Sie stehen beim Übersetzen immer an erster Stelle. Mehrere Bedeutungen trennst du mit Strichpunkt.</p>
+    <form id="ownForm">
+      <label>Deutsch<input name="de" autocomplete="off" required></label>
+      <label>Spanisch<input name="es" autocomplete="off" autocapitalize="off"></label>
+      <label>Englisch<input name="en" autocomplete="off" autocapitalize="off"></label>
+      <button class="primary">Wort speichern</button>
+      <p id="ownMsg" class="note" role="status"></p>
+    </form>
+    <ul id="ownList" class="rows"></ul>
+    <h2>Offline</h2>
+    <p id="offline" class="note"></p>
+  </section>
+</main>
+<nav aria-label="Bereiche">
+  <button data-tab="translate"><svg viewBox="0 0 24 24"><path d="M4 7h12m0 0-3-3m3 3-3 3M20 17H8m0 0 3-3m-3 3 3 3"/></svg>Übersetzen</button>
+  <button data-tab="verbs"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14"/></svg>Verben</button>
+  <button data-tab="practice"><svg viewBox="0 0 24 24"><path d="M7 8V5h13v11h-3M4 8h13v11H4z"/></svg>Üben</button>
+  <button data-tab="more"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9M13 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M6 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg>Einstellungen</button>
+</nav>
+<script src="words.js"></script>
+<script src="verbs.js"></script>
+<script src="words2.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
